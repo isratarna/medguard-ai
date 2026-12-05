@@ -14,7 +14,7 @@ export function DevPanel() {
   const { s, mutate, reset, toast } = useApp()
   const nav = useNavigate()
   const [open, setOpen] = useState(false)
-  const enabled = import.meta.env.DEV || new URLSearchParams(location.search).has('dev') || sessionStorage.getItem('mg-dev') === '1'
+  const enabled = (import.meta.env.DEV || import.meta.env.VITE_DEMO === '1') || new URLSearchParams(location.search).has('dev') || sessionStorage.getItem('mg-dev') === '1'
   if (!enabled) return null
   if (new URLSearchParams(location.search).has('dev')) sessionStorage.setItem('mg-dev', '1')
   const now = () => new Date().toISOString()

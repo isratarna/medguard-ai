@@ -31,6 +31,7 @@ jobs:
         run: npm run build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
+          VITE_DEMO: '1' # public demo: keep dev panels and demo login hints
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

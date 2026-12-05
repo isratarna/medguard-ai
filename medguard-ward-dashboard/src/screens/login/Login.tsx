@@ -212,8 +212,8 @@ export function Login() {
         </p>
       )}
 
-      {/* Demo values, so testers can sign in. Only in npm run dev, never in the real build. */}
-      {import.meta.env.DEV && <div className="mt-6 flex gap-2 rounded-control border border-primary-100 bg-primary-50 p-3 text-sm text-ink-700">
+      {/* Demo values, so testers can sign in. Only in npm run dev and the VITE_DEMO=1 demo build (GitHub Pages), never in the real build. */}
+      {(import.meta.env.DEV || import.meta.env.VITE_DEMO === '1') && <div className="mt-6 flex gap-2 rounded-control border border-primary-100 bg-primary-50 p-3 text-sm text-ink-700">
         <Info size={16} aria-hidden className="mt-1 shrink-0 text-primary-600" />
         <div>
           <p className="font-semibold text-primary-700">{t('login.demo')}</p>

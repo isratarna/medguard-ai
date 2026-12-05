@@ -27,7 +27,7 @@ function Root() {
       <FallAlarm />
       <Toasts />
       {/* Testing tool: only in npm run dev, removed from the real build. */}
-      {import.meta.env.DEV && <DevPanel />}
+      {(import.meta.env.DEV || import.meta.env.VITE_DEMO === '1') && <DevPanel />}
     </>
   );
 }

@@ -206,7 +206,7 @@ function ConsoleShell({
           >
             <Home size={16} aria-hidden /> {t('nav.portal')}
           </a>
-          {import.meta.env.DEV && (
+          {(import.meta.env.DEV || import.meta.env.VITE_DEMO === '1') && (
             <button
               type="button"
               data-dev-toggle

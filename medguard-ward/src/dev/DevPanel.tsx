@@ -13,7 +13,7 @@ import type { Dev } from '../state/init'
 
 // Always in dev builds. A deployed demo turns it on once with ?dev in the URL (remembered on this device).
 if (new URLSearchParams(location.search).has('dev')) localStorage.setItem('medguard-dev', '1')
-const SHOW = import.meta.env.DEV || localStorage.getItem('medguard-dev') === '1'
+const SHOW = (import.meta.env.DEV || import.meta.env.VITE_DEMO === '1') || localStorage.getItem('medguard-dev') === '1'
 
 export function DevPanel() {
   return SHOW ? <Panel /> : null

@@ -44,7 +44,7 @@ function RootFrame() {
       </div>
       {locked && <LockScreen />}
       <Toasts />
-      {import.meta.env.DEV && <DevPanel />}
+      {(import.meta.env.DEV || import.meta.env.VITE_DEMO === '1') && <DevPanel />}
     </>
   );
 }
@@ -63,7 +63,7 @@ export const router = createBrowserRouter(
       { path: '/', element: <RootRedirect /> },
       { path: '/login', element: <AreaLogin area="hospital" /> },
       { path: '/medguard/login', element: <AreaLogin area="medguard" /> },
-      ...(import.meta.env.DEV ? [{ path: '/dev/screens', element: <ScreenIndex /> }] : []),
+      ...((import.meta.env.DEV || import.meta.env.VITE_DEMO === '1') ? [{ path: '/dev/screens', element: <ScreenIndex /> }] : []),
 
       {
         element: <RequireArea area="hospital" />,

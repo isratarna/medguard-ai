@@ -98,8 +98,8 @@ export function AppRoutes() {
         {/* D20 read-only profile, opened from the directory. */}
         <Route path="/patients/:patientId" element={<RoleGate section="patients"><PatientProfile /></RoleGate>} />
         {/* Testing pages: only in npm run dev, removed from the real build (like the Dev panel). */}
-        {import.meta.env.DEV && <Route path="/dev/screens" element={<ScreenIndex />} />}
-        {import.meta.env.DEV && <Route path="/dev/components" element={<ComponentGallery />} />}
+        {(import.meta.env.DEV || import.meta.env.VITE_DEMO === '1') && <Route path="/dev/screens" element={<ScreenIndex />} />}
+        {(import.meta.env.DEV || import.meta.env.VITE_DEMO === '1') && <Route path="/dev/components" element={<ComponentGallery />} />}
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

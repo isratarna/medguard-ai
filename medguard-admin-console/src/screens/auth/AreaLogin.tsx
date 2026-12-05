@@ -335,7 +335,7 @@ export function AreaLogin({ area }: { area: Area }) {
             </form>
           )}
 
-          {import.meta.env.DEV && (
+          {(import.meta.env.DEV || import.meta.env.VITE_DEMO === '1') && (
             <div className="mt-6 flex gap-2.5 rounded-control border border-primary-100 bg-primary-50 p-3 text-xs text-ink-700">
               <Info size={16} aria-hidden className="mt-0.5 shrink-0 text-primary-600" />
               <div className="space-y-0.5 tabular-nums">
