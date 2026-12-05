@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  base: '/',
+  base: process.env.VITE_BASE ?? '/',
   resolve: {
     alias: {
       '@medguard/shared': path.resolve(import.meta.dirname, '../packages/shared/src'),

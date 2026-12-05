@@ -27,7 +27,7 @@ export function PortalHeader({
       <div className="portal-pill-shell flex min-h-14 items-center justify-between gap-2 rounded-full px-3 py-1.5 sm:px-5 lg:grid lg:grid-cols-[auto_1fr_auto] lg:gap-4">
         {/* Left: Brand Emblem */}
         <a href="#top" className="flex min-h-10 w-fit shrink-0 items-center gap-2.5 rounded-full pr-2 whitespace-nowrap">
-          <img src="/icon.svg" alt="" className="size-8 shrink-0" />
+          <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="size-8 shrink-0" />
           <span className="text-body leading-none font-bold tracking-tight text-ink-900">{t('MedGuard AI')}</span>
         </a>
 

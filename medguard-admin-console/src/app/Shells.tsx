@@ -30,6 +30,7 @@ import {
   Wrench,
   type LucideIcon,
 } from 'lucide-react';
+import { PLATFORM_ROOT } from '@medguard/shared';
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { LangToggle } from '../components/LangToggle';
@@ -200,7 +201,7 @@ function ConsoleShell({
 
         <div className="border-t border-border-subtle p-3 space-y-2">
           <a
-            href="/"
+            href={PLATFORM_ROOT}
             className="flex h-10 w-full items-center justify-center gap-2 rounded-control border border-border-subtle bg-surface px-3 text-sm font-semibold text-primary-700 hover:bg-primary-50"
           >
             <Home size={16} aria-hidden /> {t('nav.portal')}

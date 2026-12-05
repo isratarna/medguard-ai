@@ -1,3 +1,4 @@
+import { PLATFORM_ROOT } from '@medguard/shared'
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Bell, BellRing, Check, ChevronDown, ChevronRight, CircleHelp, ClipboardList, Home, LayoutGrid, Menu, MessageCircle, Pill, Plus, Search, Settings, Share2, ShieldAlert, Sparkles, Stethoscope, Users, type LucideIcon } from 'lucide-react'
@@ -178,7 +179,7 @@ function MoreMenu() {
               </li>
             ))}
             <li className="border-t border-border-subtle pt-1 mt-1">
-              <a href="/" className="more-item group flex min-h-14 items-center gap-3 rounded-2xl p-2">
+              <a href={PLATFORM_ROOT} className="more-item group flex min-h-14 items-center gap-3 rounded-2xl p-2">
                 <span className="skeuo-icon grid size-11 shrink-0 place-items-center rounded-xl">
                   <Home className="size-5" strokeWidth={1.75} aria-hidden />
                 </span>

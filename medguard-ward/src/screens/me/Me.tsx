@@ -2,7 +2,7 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate, NavLink, Outlet } from 'react-router-dom'
 import { Bell, Building2, CalendarDays, Camera, CloudCog, FileText, HelpCircle, Image as ImageIcon, Info, Languages, LifeBuoy, Lock, LogOut, Monitor, Paperclip, Search, Shield, Smartphone, Type, CloudOff } from 'lucide-react'
-import { signOutCentral } from '@medguard/shared'
+import { PLATFORM_ROOT, signOutCentral } from '@medguard/shared'
 import { useT } from '../../i18n'
 import { useApp } from '../../state/store'
 import { PinBoxes } from '../auth/Auth'
@@ -126,7 +126,7 @@ export function MyProfile() {
               <ListRow icon={Shield} to="/settings" title={t('Settings')} />
             </List>
             <div className="mt-4">
-              <Button full variant="secondary" onClick={() => { window.location.href = '/' }}>
+              <Button full variant="secondary" onClick={() => { window.location.href = PLATFORM_ROOT }}>
                 {t('All MedGuard apps')}
               </Button>
             </div>

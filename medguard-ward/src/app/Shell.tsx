@@ -1,3 +1,4 @@
+import { PLATFORM_ROOT } from '@medguard/shared'
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
@@ -322,7 +323,7 @@ function Sidebar({ items }: { items: NavItem[] }) {
           </NavLink>
         </div>
       )}
-      <a href="/" className="flex min-h-10 items-center justify-center gap-2 border-t border-border-subtle px-4 text-small font-semibold text-primary-700 hover:bg-primary-50">
+      <a href={PLATFORM_ROOT} className="flex min-h-10 items-center justify-center gap-2 border-t border-border-subtle px-4 text-small font-semibold text-primary-700 hover:bg-primary-50">
         {t('All MedGuard apps')}
       </a>
     </aside>

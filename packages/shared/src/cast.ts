@@ -1,10 +1,13 @@
 import type { PlatformAppId } from './prefs';
 
+// '/' locally; '/medguard-ai/' on GitHub Pages (VITE_BASE is set at build time)
+export const PLATFORM_ROOT: string = import.meta.env.VITE_BASE ?? '/';
+
 export const APP_PATHS: Record<PlatformAppId, string> = {
-  profile: '/profile/',
-  ward: '/ward/',
-  dashboard: '/dashboard/',
-  admin: '/admin/',
+  profile: `${PLATFORM_ROOT}profile/`,
+  ward: `${PLATFORM_ROOT}ward/`,
+  dashboard: `${PLATFORM_ROOT}dashboard/`,
+  admin: `${PLATFORM_ROOT}admin/`,
 };
 
 export interface CanonicalStaffMember {
@@ -76,7 +79,7 @@ export const DEMO_PERSONAS: DemoPersona[] = [
     roleLabelEn: 'Staff Nurse · Neuro Ward B',
     roleLabelBn: 'স্টাফ নার্স · নিউরো ওয়ার্ড বি',
     app: 'ward',
-    path: '/ward/home',
+    path: `${APP_PATHS.ward}home`,
     phoneOrEmail: '01711000001',
     noteEn: 'Dose checklist, Bed 7 Insulin, fall alarms, Bangla voice',
     noteBn: 'ওষুধের তালিকা, বেড ৭ ইনসুলিন, ফল অ্যালার্ম, বাংলা ভয়েস',
@@ -88,7 +91,7 @@ export const DEMO_PERSONAS: DemoPersona[] = [
     roleLabelEn: 'Senior Nurse · Approvals & Emergency',
     roleLabelBn: 'সিনিয়র নার্স · অনুমোদন ও জরুরি',
     app: 'ward',
-    path: '/ward/home',
+    path: `${APP_PATHS.ward}home`,
     phoneOrEmail: '01711000005',
     noteEn: 'Approve AI-read meds, handle escalations, emergency access',
     noteBn: 'AI-পড়া ওষুধ অনুমোদন ও জরুরি অ্যাক্সেস',
@@ -100,7 +103,7 @@ export const DEMO_PERSONAS: DemoPersona[] = [
     roleLabelEn: 'Consultant · Ward & Private Chamber',
     roleLabelBn: 'কনসালট্যান্ট · ওয়ার্ড ও চেম্বার',
     app: 'ward',
-    path: '/ward/home',
+    path: `${APP_PATHS.ward}home`,
     phoneOrEmail: '01711000006',
     noteEn: 'Approve prescriptions, sign discharge, BMDC A-12345',
     noteBn: 'প্রেসক্রিপশন অনুমোদন ও ছুটি স্বাক্ষর',
@@ -112,7 +115,7 @@ export const DEMO_PERSONAS: DemoPersona[] = [
     roleLabelEn: 'Patient & Family Caregiver',
     roleLabelBn: 'রোগী ও পরিবারের অভিভাবক',
     app: 'profile',
-    path: '/profile/home',
+    path: `${APP_PATHS.profile}home`,
     phoneOrEmail: '01711000000',
     noteEn: 'Rahima’s Health Profile, Penicillin alert, QR pass, reminders',
     noteBn: 'রহিমা বেগমের প্রোফাইল, QR পাস ও ওষুধের রিমাইন্ডার',
@@ -124,7 +127,7 @@ export const DEMO_PERSONAS: DemoPersona[] = [
     roleLabelEn: 'Ward Manager · Control Room',
     roleLabelBn: 'ওয়ার্ড ম্যানেজার · কন্ট্রোল রুম',
     app: 'dashboard',
-    path: '/dashboard/',
+    path: APP_PATHS.dashboard,
     phoneOrEmail: '01711000009',
     noteEn: 'Live bed board, camera wall, queue ranking, shift plan',
     noteBn: 'লাইভ বেড বোর্ড, ক্যামেরা ওয়াল, কিউ ও শিফট',
@@ -136,7 +139,7 @@ export const DEMO_PERSONAS: DemoPersona[] = [
     roleLabelEn: 'Admission Desk · Waiting Queue',
     roleLabelBn: 'অ্যাডমিশন ডেস্ক · অপেক্ষমাণ তালিকা',
     app: 'dashboard',
-    path: '/dashboard/queue',
+    path: `${APP_PATHS.dashboard}queue`,
     phoneOrEmail: '01711000012',
     noteEn: 'Add patients to queue by QR, match freed beds',
     noteBn: 'QR দিয়ে কিউতে রোগী যুক্ত ও বেড বরাদ্দ',
@@ -148,7 +151,7 @@ export const DEMO_PERSONAS: DemoPersona[] = [
     roleLabelEn: 'Hospital Admin · Shanti Hospital',
     roleLabelBn: 'হাসপাতাল অ্যাডমিন · শান্তি হাসপাতাল',
     app: 'admin',
-    path: '/admin/hospital',
+    path: `${APP_PATHS.admin}hospital`,
     phoneOrEmail: '01711000010',
     noteEn: 'Staff roles, beds, shift rules, vitals, emergency audit',
     noteBn: 'স্টাফ, বেড, শিফট নিয়ম, ভাইটাল ও অডিট লগ',
@@ -160,7 +163,7 @@ export const DEMO_PERSONAS: DemoPersona[] = [
     roleLabelEn: 'MedGuard Team · Ops & Cameras',
     roleLabelBn: 'মেডগার্ড টিম · অপারেশনস',
     app: 'admin',
-    path: '/admin/medguard',
+    path: `${APP_PATHS.admin}medguard`,
     phoneOrEmail: '01711000020',
     noteEn: 'Hospital onboarding, camera bed-zone mapping, base formulary',
     noteBn: 'হাসপাতাল অনবোর্ডিং ও ক্যামেরা বেড-জোন ম্যাপিং',

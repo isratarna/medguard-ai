@@ -457,7 +457,7 @@ export function HeroClinicalCanvas({ activeApp, paused, labels }: HeroClinicalCa
 
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const logoImg = new Image();
-    logoImg.src = '/icon.svg';
+    logoImg.src = `${import.meta.env.BASE_URL}icon.svg`;
     let width = 0;
     let height = 0;
     let dialRingR = 0;

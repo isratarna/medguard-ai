@@ -1,3 +1,4 @@
+import { PLATFORM_ROOT } from '@medguard/shared';
 import { Bell, Building2, ChevronDown, Clock, Home, Lock, LogOut, ShieldPlus } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { LangToggle } from '../components/LangToggle';
@@ -83,7 +84,7 @@ function UserMenu() {
             <div className="text-sm text-ink-700">{t(`role.${role}`)}</div>
           </div>
           <a
-            href="/"
+            href={PLATFORM_ROOT}
             role="menuitem"
             className="flex h-12 w-full items-center gap-3 px-4 text-primary-700 hover:bg-primary-50"
           >

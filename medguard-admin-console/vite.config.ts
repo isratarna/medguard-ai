@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: '/admin/',
+  base: `${process.env.VITE_BASE ?? '/'}admin/`,
   resolve: {
     alias: {
       '@medguard/shared': path.resolve(import.meta.dirname, '../packages/shared/src'),
